@@ -7,9 +7,18 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="./ikon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <title>Köredzés</title>
-    <script type="module" crossorigin src="./assets/index-DkgHq7XB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DB2WIbMa.css">
+    <title>Edzőtárs</title>
+    <script>
+      // Világos vagy sötét megjelenés, még a kirajzolás előtt.
+      window.temaz = function (tema) {
+        var sotet = tema === 'sotet' || (tema !== 'vilagos' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', sotet)
+        document.querySelector('meta[name=theme-color]').content = sotet ? '#0d5f5a' : '#0f766e'
+      }
+      try { temaz(JSON.parse(localStorage.koredzes).tema) } catch (e) { temaz() }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Bt3Si4vG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BIzh6KZo.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
